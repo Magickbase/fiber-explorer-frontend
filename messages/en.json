@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "title": "Fiber Explorer",
+    "description": "Fiber Explorer"
+  },
+  "common": {
+    "Home": "Home",
+    "NodeList": "Node List"
+  }
+}
