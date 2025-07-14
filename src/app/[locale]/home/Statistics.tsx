@@ -22,7 +22,7 @@ export default function Statistics() {
         totalCapacity: data.data[0]!.attributes.totalCapacity,
         totalNodes: data.data[0]!.attributes.totalNodes,
         totalLiquidity: R.values(data.data[0]!.attributes.totalLiquidity).reduce(
-          (acc, curr) => BigNumber(acc).plus(curr).toNumber(),
+          (acc: number, curr: string) => BigNumber(acc).plus(curr).toNumber(),
           0,
         ),
       };

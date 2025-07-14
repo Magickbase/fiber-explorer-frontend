@@ -1,15 +1,14 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import BigNumber from 'bignumber.js';
-import { useMemo } from 'react';
 import Link from 'next/link';
-import * as R from 'remeda';
+import { useMemo } from 'react';
 
 import { getGraphNodeChannels } from '~/services/explorer/fetcher';
-import { localeNumberString } from '~/utils/util';
-import { formalizeChannelAsset } from '~/utils/fiber';
+import { type Channel } from '~/services/explorer/types';
 import { parseNumericAbbr } from '~/utils/chart';
+import { formalizeChannelAsset } from '~/utils/fiber';
+import { localeNumberString } from '~/utils/util';
 
 export default function Channels({ nodeId }: { nodeId: string }) {
   const { data } = useQuery({
@@ -22,7 +21,7 @@ export default function Channels({ nodeId }: { nodeId: string }) {
 
   const channels = useMemo(() => {
     if (data?.data && data.data.length > 0) {
-      return data.data.map(({ attributes }) => {
+      return data.data.map(({ attributes }: { attributes: Channel }) => {
         return {
           ...attributes,
         };
@@ -59,14 +58,14 @@ export default function Channels({ nodeId }: { nodeId: string }) {
             <div>
               <div>Liquidity</div>
               <div>
-                <span>{`${parseNumericAbbr(totalLiquidity)} ${funding.symbol}`}</span>
+                <span>{`${parseNumericAbbr(totalLiquidity ?? 0)} ${funding.symbol}`}</span>
               </div>
             </div>
 
             <div>
               <div>Source</div>
               <div>
-                {`${localeNumberString(funding.value)} ${funding.symbol}`}
+                {`${localeNumberString(funding.value ?? 0)} ${funding.symbol}`}
                 from
                 <Link href={`/address/${ch.ckbOpenTransactionInfo.addressHash}`}>
                   <div>{ch.ckbOpenTransactionInfo.addressHash.slice(0, -15)}</div>
@@ -92,7 +91,7 @@ export default function Channels({ nodeId }: { nodeId: string }) {
                   <div>
                     <div>ID</div>
                     <div>
-                      <Link href={`/fiber/graph/node/${ch.node1}`} className="monospace">
+                      <Link className="monospace" href={`/fiber/graph/node/${ch.node1}`}>
                         <div>{`0x${ch.node1.slice(0, -8)}`}</div>
                         <div>{ch.node1.slice(-8)}</div>
                       </Link>

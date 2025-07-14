@@ -1,13 +1,14 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import NodeInfo from './NodeInfo';
+
 import Channels from './Channels';
+import NodeInfo from './NodeInfo';
 import Transactions from './Transactions';
 
 type Props = {
   params: { locale: string; nodeId: string };
 };
 
-export async function generateMetadata({ params: { locale, nodeId } }: Omit<Props, 'children'>) {
+export async function generateMetadata({ params: { locale } }: Omit<Props, 'children'>) {
   const t = await getTranslations({ locale, namespace: 'metadata' });
 
   return {

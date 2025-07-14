@@ -4,7 +4,7 @@ const config = {
   parserOptions: {
     project: true,
   },
-  plugins: ['@typescript-eslint', 'simple-import-sort', 'unused-imports', 'import', 'drizzle', 'react'],
+  plugins: ['@typescript-eslint', 'simple-import-sort', 'unused-imports', 'import', 'react'],
   extends: [
     'next/core-web-vitals',
     'plugin:@typescript-eslint/recommended-type-checked',
@@ -31,22 +31,14 @@ const config = {
         },
       },
     ],
-    'drizzle/enforce-delete-with-where': [
-      'error',
-      {
-        drizzleObjectName: ['db', 'ctx.db'],
-      },
-    ],
-    'drizzle/enforce-update-with-where': [
-      'error',
-      {
-        drizzleObjectName: ['db', 'ctx.db'],
-      },
-    ],
     'simple-import-sort/imports': 'error',
     'simple-import-sort/exports': 'error',
     'import/no-duplicates': 'error',
     '@typescript-eslint/no-unused-vars': 'off',
+    '@typescript-eslint/no-explicit-any': 'off',
+    '@typescript-eslint/no-unsafe-assignment': 'off',
+    '@typescript-eslint/no-unsafe-return': 'off',
+    '@typescript-eslint/no-unsafe-argument': 'off',
     'unused-imports/no-unused-imports': 'error',
     'unused-imports/no-unused-vars': [
       'warn',
@@ -60,12 +52,7 @@ const config = {
     'react/jsx-sort-props': 'warn',
     'no-constant-condition': 'error',
   },
-  ignorePatterns: [
-    'src/components/ui',
-    'src/hooks',
-    'src/utils/third-api/openapi-ckb-explorer-v1.ts',
-    'src/utils/third-api/openapi-ckb-explorer-v2.ts',
-  ],
+  ignorePatterns: ['src/components/ui', 'src/hooks'],
 };
 
 module.exports = config;

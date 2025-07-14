@@ -35,10 +35,10 @@ dayjs.locale('en', {
 
 export { dayjs };
 
-export const toCamelcase = <T>(object: any): T => {
+export const toCamelcase = <T>(object: unknown): T => {
   return JSON.parse(
     JSON.stringify(
-      camelcaseKeys(object, {
+      camelcaseKeys(object as Record<string, unknown>, {
         deep: true,
       }),
     ),
@@ -63,7 +63,7 @@ export function toSnakeCase<T>(obj: T): ToSnakeCaseKeys<T> {
     return obj.map((item) => toSnakeCase(item)) as ToSnakeCaseKeys<T>;
   }
 
-  const result: any = {};
+  const result: Record<string, unknown> = {};
   for (const key in obj) {
     if (Object.prototype.hasOwnProperty.call(obj, key)) {
       const snakeKey = key

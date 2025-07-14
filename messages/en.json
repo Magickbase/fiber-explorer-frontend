@@ -6,5 +6,13 @@
   "common": {
     "Home": "Home",
     "NodeList": "Node List"
+  },
+  "home": {
+    "title": "Fiber Explorer",
+    "description": "Fiber Explorer",
+    "ogImage": {
+      "title": "Fiber Explorer",
+      "description": "Fiber Explorer"
+    }
   }
 }

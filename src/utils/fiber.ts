@@ -1,14 +1,16 @@
 import BigNumber from 'bignumber.js';
-import { Fiber } from '~/services/explorer/types';
+
+import { type Channel } from '~/services/explorer/types';
+
 import { formatWithDecimal } from './util';
 
-export const formalizeChannelAsset = (ch: Fiber.Graph.Channel) => {
+export const formalizeChannelAsset = (ch: Channel) => {
   const isUdtFunding = !!ch.ckbOpenTransactionInfo.udtInfo;
 
-  let fundingValue = null;
-  let fundingAmount = null;
-  let fundingSymbol = null;
-  let totalLiquidity = null;
+  let fundingValue: string | null = null;
+  let fundingAmount: string | null = null;
+  let fundingSymbol: string | null = null;
+  let totalLiquidity: string | null = null;
 
   if (ch.ckbOpenTransactionInfo.udtInfo) {
     // is udt funding
@@ -30,7 +32,7 @@ export const formalizeChannelAsset = (ch: Fiber.Graph.Channel) => {
 
   const close: Record<'addr' | 'value' | 'amount' | 'symbol', string>[] = [];
 
-  if (ch.ckbCloseTransactionInfo && ch.ckbCloseTransactionInfo.closeAccounts) {
+  if (ch?.ckbCloseTransactionInfo?.closeAccounts) {
     ch.ckbCloseTransactionInfo.closeAccounts.forEach((a) => {
       if (a.udtInfo) {
         const value = BigNumber(a.udtInfo.amount);
@@ -42,7 +44,7 @@ export const formalizeChannelAsset = (ch: Fiber.Graph.Channel) => {
           symbol = a.udtInfo.symbol;
         }
         close.push({
-          addr: a.address,
+          addr: a.addressHash,
           value: v,
           amount,
           symbol,
@@ -51,7 +53,7 @@ export const formalizeChannelAsset = (ch: Fiber.Graph.Channel) => {
         const v = formatWithDecimal(a.capacity, 8);
         const am = v;
         close.push({
-          addr: a.address,
+          addr: a.addressHash,
           value: v,
           amount: am,
           symbol: 'CKB',
@@ -75,7 +77,7 @@ export const formalizeChannelAsset = (ch: Fiber.Graph.Channel) => {
 const IP_REGEXP = /\/ip4\/(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})/;
 
 export const getIpFromP2pAddr = (p2pAddr: string) => {
-  const match = p2pAddr.match(IP_REGEXP);
+  const match = IP_REGEXP.exec(p2pAddr);
   if (match) {
     return match[1];
   }

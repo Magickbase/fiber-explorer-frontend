@@ -2,9 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
-import { useMemo } from 'react';
-import * as R from 'remeda';
 import numbro from 'numbro';
+import { useMemo } from 'react';
 
 import { getGraphNodeDetail } from '~/services/explorer/fetcher';
 import { fetchIpsInfo, fetchPrices } from '~/services/utility';
@@ -12,7 +11,7 @@ import { getIpFromP2pAddr } from '~/utils/fiber';
 import { dayjs, formatWithDecimal, localeNumberString } from '~/utils/util';
 
 export default function NodeInfo({ nodeId }: { nodeId: string }) {
-  const { data: nodeData, isLoading } = useQuery({
+  const { data: nodeData } = useQuery({
     queryKey: ['graphNodeDetail', nodeId],
     queryFn: () => getGraphNodeDetail(nodeId),
     refetchInterval: 1000 * 60 * 5,
@@ -63,9 +62,9 @@ export default function NodeInfo({ nodeId }: { nodeId: string }) {
   }, [nodeData, ipInfos]);
 
   const liquidityList = useMemo(() => {
-    if (nodeData?.data) {
+    if (nodeData?.data?.attributes.udtCfgInfos) {
       return nodeData.data.attributes.udtCfgInfos.map((item) => {
-        const { price } = prices?.price[item.typeHash] || { price: 0 };
+        const { price } = prices?.price[item.typeHash] ?? { price: 0 };
         const liquidity = formatWithDecimal(item.totalLiquidity, Number(item.decimal));
         return {
           ...item,
@@ -96,7 +95,7 @@ export default function NodeInfo({ nodeId }: { nodeId: string }) {
           <div className="flex justify-between mb-8">
             <p>Addresses</p>
             {info.addresses.map((address) => (
-              <p key={address} className="max-w-[300px] text-ellipsis overflow-hidden whitespace-nowrap">
+              <p className="max-w-[300px] text-ellipsis overflow-hidden whitespace-nowrap" key={address}>
                 {address}
               </p>
             ))}
@@ -104,7 +103,7 @@ export default function NodeInfo({ nodeId }: { nodeId: string }) {
           <div className="flex justify-between mt-4">
             <p>ISP</p>
             {info.isps.map((isp) => (
-              <p key={isp} className="max-w-[300px] text-ellipsis overflow-hidden whitespace-nowrap">
+              <p className="max-w-[300px] text-ellipsis overflow-hidden whitespace-nowrap" key={isp}>
                 {isp}
               </p>
             ))}

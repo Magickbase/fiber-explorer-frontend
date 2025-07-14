@@ -1,10 +1,10 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
 import Link from 'next/link';
-import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from '~/components/ui/tooltip';
+import { useMemo } from 'react';
 
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '~/components/ui/tooltip';
 import { getGraphNodeTransactions } from '~/services/explorer/fetcher';
 import { dayjs, trunkLongStr } from '~/utils/util';
 
@@ -36,12 +36,12 @@ export default function Transactions({ nodeId }: { nodeId: string }) {
       <h1>Transactions</h1>
       {txs.map((tx) =>
         tx.isOpen ? (
-          <div key={tx.txHash} className="mt-3">
+          <div className="mt-3" key={tx.txHash}>
             <p>at {tx.at}</p>
             <p>By {trunkLongStr(tx.txHash, 8, 8)}</p>
           </div>
         ) : (
-          <div key={tx.txHash} className="mt-3">
+          <div className="mt-3" key={tx.txHash}>
             <p>at {tx.at}</p>
             {tx.closeAccounts.map((acc, i) => (
               <div key={acc.addressHash}>
@@ -53,7 +53,7 @@ export default function Transactions({ nodeId }: { nodeId: string }) {
                         <div>{trunkLongStr(acc.addressHash, 8, 8)}</div>
                       </TooltipTrigger>
                       <TooltipContent>
-                        <Link href={`/address/${acc.addressHash}`} className="monospace">
+                        <Link className="monospace" href={`/address/${acc.addressHash}`}>
                           <div>{trunkLongStr(acc.addressHash, 8, 8)}</div>
                         </Link>
                       </TooltipContent>

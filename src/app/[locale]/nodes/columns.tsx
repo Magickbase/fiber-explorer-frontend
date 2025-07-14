@@ -76,7 +76,7 @@ export const columns: ColumnDef<Node>[] = [
     accessorKey: 'nodeId',
     header: () => <div>Node ID</div>,
     cell: ({ row }) => {
-      const nodeId = row.getValue('nodeId') as string;
+      const nodeId: string = row.getValue('nodeId');
       return (
         <div>
           <Link className="inconsolata flex items-center gap-1" href={`/nodes/${nodeId}`}>
@@ -90,11 +90,11 @@ export const columns: ColumnDef<Node>[] = [
     accessorKey: 'addresses',
     header: () => <div>Addresses</div>,
     cell: ({ row }) => {
-      const addresses = row.getValue('addresses') as string[];
+      const addresses: string[] = row.getValue('addresses');
       return (
         <div>
           {addresses.map((address: string) => (
-            <p>{trunkLongStr(address, 10, 10)}</p>
+            <p key={address}>{trunkLongStr(address, 10, 10)}</p>
           ))}
         </div>
       );

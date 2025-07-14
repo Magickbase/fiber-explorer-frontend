@@ -31,7 +31,7 @@ class FetchClient {
 
   constructor(config: { baseURL: string; headers?: Record<string, string> }) {
     this.baseURL = config.baseURL;
-    this.defaultHeaders = config.headers || {};
+    this.defaultHeaders = config.headers ?? {};
   }
 
   private buildURL(url: string, params?: Record<string, any>): string {
@@ -50,8 +50,9 @@ class FetchClient {
   }
 
   private handleNetworkError(error: RequestError<{ message: string }>) {
-    if (error?.response?.data) {
-      const { message } = error.response.data;
+    if (error?.response?.data && typeof error.response.data === 'object' && 'message' in error.response.data) {
+      const responseData = error.response.data as { message: string };
+      const { message } = responseData;
       switch (error.response.status) {
         case 503:
           this.updateNetworkError(message || undefined);
@@ -193,7 +194,7 @@ const createFetchClient = (config: { baseURL: string; headers?: Record<string, s
 };
 
 export const requester = createFetchClient({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || '',
+  baseURL: process.env.NEXT_PUBLIC_API_URL ?? '',
   headers: {
     'Content-Type': 'application/vnd.api+json',
     Accept: 'application/vnd.api+json',
