@@ -74,6 +74,14 @@ const config = {
     ],
   },
   output: 'standalone',
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: 'https://fiber-explorer-api-testnet.magickbase.com/:path*',
+      },
+    ];
+  },
 };
 
 export default withNextIntl(config);

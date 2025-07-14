@@ -194,7 +194,7 @@ const createFetchClient = (config: { baseURL: string; headers?: Record<string, s
 };
 
 export const requester = createFetchClient({
-  baseURL: process.env.NEXT_PUBLIC_API_URL ?? '',
+  baseURL: '/api',
   headers: {
     'Content-Type': 'application/vnd.api+json',
     Accept: 'application/vnd.api+json',
