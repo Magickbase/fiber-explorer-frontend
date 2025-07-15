@@ -77,8 +77,25 @@ const config = {
   async rewrites() {
     return [
       {
-        source: '/api/:path*',
+        source: '/explorer-api/:path*',
         destination: 'https://fiber-explorer-api-testnet.magickbase.com/:path*',
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/explorer-api/:path*',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/vnd.api+json',
+          },
+          {
+            key: 'Accept',
+            value: 'application/vnd.api+json',
+          },
+        ],
       },
     ];
   },
