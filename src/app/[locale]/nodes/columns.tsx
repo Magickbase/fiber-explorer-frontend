@@ -5,6 +5,9 @@ import Link from 'next/link';
 
 import { trunkLongStr } from '~/utils/util';
 
+import CloseLink from './closeLink.svg';
+import OpenLink from './openLink.svg';
+
 export type AmountRow = {
   value: string | number;
   icon: string | null;
@@ -27,7 +30,7 @@ export type Node = {
 export const columns: ColumnDef<Node>[] = [
   {
     accessorKey: 'nodeName',
-    header: () => <div>Node Name</div>,
+    header: () => <div>Alias</div>,
     cell: ({ row }) => {
       return <div>{row.getValue('nodeName')}</div>;
     },
@@ -50,7 +53,7 @@ export const columns: ColumnDef<Node>[] = [
     accessorKey: 'openChannelsCount',
     header: () => <div>Open Channels</div>,
     cell: ({ row }) => {
-      return <div>{row.getValue('openChannelsCount')}</div>;
+      return <div className="flex justify-center">{row.getValue('openChannelsCount')}</div>;
     },
   },
   {
@@ -65,8 +68,10 @@ export const columns: ColumnDef<Node>[] = [
         lastUpdate: string;
       } = row.getValue('times');
       return (
-        <div>
-          <p>{firstSeen}</p>
+        <div className="flex gap-[2px]">
+          <OpenLink />
+          <p>{firstSeen}</p>/
+          <CloseLink />
           <p>{lastUpdate}</p>
         </div>
       );
@@ -79,7 +84,7 @@ export const columns: ColumnDef<Node>[] = [
       const nodeId: string = row.getValue('nodeId');
       return (
         <div>
-          <Link className="inconsolata flex items-center gap-1" href={`/nodes/${nodeId}`}>
+          <Link className="inconsolata flex items-center gap-1 font-addressHex" href={`/nodes/${nodeId}`}>
             {trunkLongStr(nodeId)}
           </Link>
         </div>

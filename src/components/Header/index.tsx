@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { type ComponentProps, useState } from 'react';
+import { useState } from 'react';
 
 // import LocaleSwitcher from '~/components/LocaleSwitcher';
 // import Search from '~/components/search';
@@ -11,9 +11,7 @@ import { useIsMobile } from '~/hooks';
 import { Link, usePathname } from '~/i18n/navigation';
 import { cn } from '~/lib/utils';
 
-import AssetsIcon from './assets.svg';
 import CloseIcon from './close.svg';
-import HomeIcon from './home.svg';
 import MenuIcon from './menu.svg';
 
 export default function Header() {
@@ -22,16 +20,14 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const isMobile = useIsMobile();
 
-  const links: { title: string; href: string; icon: React.FC<ComponentProps<'svg'>> }[] = [
+  const links: { title: string; href: string }[] = [
     {
       title: t('Home'),
       href: '/home',
-      icon: (props) => <HomeIcon {...props} />,
     },
     {
       title: t('NodeList'),
       href: '/nodes',
-      icon: (props) => <AssetsIcon {...props} />,
     },
   ];
 
@@ -39,7 +35,7 @@ export default function Header() {
     return (
       <header className="sticky top-0 bg-background z-10 flex h-[56px] items-center justify-between px-3 border-b border-border">
         <Link href="/home">
-          <Image alt="logo" height={32} src="/img/logo.svg" width={32} />
+          <Image alt="logo" height={24} src="/img/logo.svg" width={78} />
         </Link>
 
         <div className="flex items-center gap-4">
@@ -71,13 +67,13 @@ export default function Header() {
     );
   }
   return (
-    <header className="sticky top-0 bg-background z-10 flex h-[72px] items-center px-[60px] border-b border-border gap-2">
+    <header className="sticky top-0 bg-background z-10 flex h-[56px] items-center px-[120px] border-b border-[#999999] gap-2">
       <Link href="/home">
-        <Image alt="logo" height={44} src="/img/logo.svg" width={44} />
+        <Image alt="logo" height={24} src="/img/logo.svg" width={78} />
       </Link>
 
-      <div className="flex flex-1 gap-3 ml-12">
-        {links.map(({ title, href, icon: Icon }) => (
+      <div className="flex flex-1 gap-3 ml-6">
+        {links.map(({ title, href }) => (
           <Link
             className={cn(
               'flex gap-1 items-center px-4 hover:text-primary text-secondary transition-all duration-200',
@@ -86,7 +82,6 @@ export default function Header() {
             href={href}
             key={href}
           >
-            <Icon height={24} width={24} />
             <p className={cn(`text-[16px] font-bold`)}>{title}</p>
           </Link>
         ))}

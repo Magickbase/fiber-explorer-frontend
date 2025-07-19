@@ -1,15 +1,15 @@
 import scrollbar from 'tailwind-scrollbar';
 import { type Config } from 'tailwindcss';
-import { fontFamily } from 'tailwindcss/defaultTheme';
 import animate from 'tailwindcss-animate';
+import { fontFamily } from 'tailwindcss/defaultTheme';
 
 export default {
-  darkMode: ['class'],
   content: ['./src/**/*.tsx'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-geist-sans)', ...fontFamily.sans],
+        urbanist: ['var(--font-urbanist)', ...fontFamily.sans],
+        addressHex: ['var(--font-roboto-mono)', ...fontFamily.sans],
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -17,8 +17,8 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       colors: {
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
         'theme-primary': 'var(--theme-primary)',
         rise: 'hsl(var(--rise))',
         down: 'hsl(var(--down))',
@@ -31,14 +31,8 @@ export default {
           DEFAULT: 'hsl(var(--popover))',
           foreground: 'hsl(var(--popover-foreground))',
         },
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
-        },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
+        primary: 'var(--primary)',
+        secondary: 'var(--secondary)',
         muted: {
           DEFAULT: 'hsl(var(--muted))',
           foreground: 'hsl(var(--muted-foreground))',
@@ -51,7 +45,7 @@ export default {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
         },
-        border: 'hsl(var(--border))',
+        border: 'var(--border)',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
         chart: {
@@ -64,6 +58,10 @@ export default {
         reaction: {
           like: 'var(--reaction-like)',
           dislike: 'var(--reaction-dislike)',
+        },
+        hover: {
+          DEFAULT: 'var(--hover)',
+          foreground: 'var(--hover-foreground)',
         },
       },
       keyframes: {

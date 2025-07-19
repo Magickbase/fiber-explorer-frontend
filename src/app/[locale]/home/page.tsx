@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import GlobalIcon from './global.svg';
 import Statistics from './Statistics';
 
 type Props = {
@@ -22,8 +23,11 @@ export default async function HomePage({ params: { locale } }: Props) {
   // const t = useTranslations('common');
 
   return (
-    <div className="flex flex-col home-mobile:flex-row gap-2">
-      <Statistics />
+    <div className="flex flex-col items-center">
+      <GlobalIcon />
+      <div className="mt-[-100px] w-full">
+        <Statistics />
+      </div>
     </div>
   );
 }

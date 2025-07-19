@@ -9,7 +9,6 @@ import {
   useReactTable,
 } from '@tanstack/react-table';
 import { useMediaQuery } from '@uidotdev/usehooks';
-import Image from 'next/image';
 import { type ReactNode, useEffect, useState } from 'react';
 
 import { Button } from '~/components/ui/button';
@@ -20,54 +19,51 @@ import { dayjs, formatWithDecimal, localeNumberString } from '~/utils/util';
 
 import { columns, type Node } from './columns';
 // import Filter, { type FilterParams } from './Filter';
+import NextIcon from './next.svg';
 import NoDataIcon from './NoData.svg';
+import PreIcon from './pre.svg';
 // import Search from './Search';
 
 const PAGE_SIZE = 15;
 
 const Pagination = ({ table, className }: { table: TableType<Node>; className?: string }): ReactNode => {
+  if (table.getPageCount() < 1) return null;
+
   return (
     <div className={cn('flex items-center justify-end space-x-2 gap-6', className)}>
-      <div className="flex gap-[10px] items-center">
+      <div className="flex items-center border border-t-[1px] border-l-[1px] border-r-[2px] border-b-[2px] border-foreground">
         <Button
-          className="hover:bg-transparent"
+          className={cn(
+            'hover:bg-hover border rounded-none w-8 h-8 p-0 flex items-center justify-center disabled:border-foreground',
+          )}
           disabled={!table.getCanPreviousPage()}
           onClick={() => table.previousPage()}
           variant="ghost"
         >
-          <Image alt="left" height={16} src="/img/left-arrow.svg" width={16} />
+          <PreIcon />
         </Button>
-
+        {new Array(table.getPageCount()).fill(0).map((_, index) => (
+          <Button
+            className={cn(
+              'hover:bg-hover border rounded-none w-8 h-8 p-0 flex items-center justify-center',
+              table.getState().pagination.pageIndex === index && 'bg-primary',
+            )}
+            key={index}
+            onClick={() => table.setPageIndex(index)}
+            variant="ghost"
+          >
+            {index + 1}
+          </Button>
+        ))}
         <Button
-          className="bg-accent text-accent-foreground hover:bg-accent/80"
-          onClick={() => table.firstPage()}
-          size="sm"
-          variant="secondary"
-        >
-          First
-        </Button>
-      </div>
-
-      <div className="text-[13px] text-secondary">
-        {table.getState().pagination.pageIndex + 1} / {table.getPageCount().toLocaleString()}
-      </div>
-
-      <div className="flex gap-[10px] items-center">
-        <Button
-          className="bg-accent text-accent-foreground hover:bg-accent/80"
-          onClick={() => table.lastPage()}
-          size="sm"
-          variant="secondary"
-        >
-          Last
-        </Button>
-        <Button
-          className="hover:bg-transparent"
+          className={cn(
+            'hover:bg-hover border rounded-none w-8 h-8 p-0 flex items-center justify-center disabled:border-foreground',
+          )}
           disabled={!table.getCanNextPage()}
           onClick={() => table.nextPage()}
           variant="ghost"
         >
-          <Image alt="right" height={16} src="/img/right-arrow.svg" width={16} />
+          <NextIcon />
         </Button>
       </div>
     </div>
@@ -144,8 +140,7 @@ export default function DataTable() {
   return (
     <div>
       <div className="flex justify-between items-center">
-        <h1>CKB Fiber Graph Nodes</h1>
-        <Pagination className="hidden home-mobile:flex" table={table} />
+        <h1 className="text-[20px] font-bold mb-3">CKB Fiber Graph Nodes</h1>
         {/* <div className="flex gap-4">
           <Search
             onChange={(v) => {
@@ -160,10 +155,10 @@ export default function DataTable() {
         </div> */}
       </div>
 
-      <div className="block home-mobile:hidden mt-3">
+      <div className="block home-mobile:hidden">
         {table.getRowModel().rows?.length ? (
           table.getRowModel().rows.map((row) => (
-            <div className="bg-[#262728] rounded-[8px] p-3 mt-2" key={row.id}>
+            <div className="bg-[#fff] rounded-[8px] p-3 mt-2" key={row.id}>
               {row
                 .getVisibleCells()
                 .slice(0, 1)
@@ -203,13 +198,16 @@ export default function DataTable() {
         )}
       </div>
 
-      <Table className="hidden home-mobile:table">
-        <TableHeader className="[&_tr]:border-none">
+      <Table className="hidden home-mobile:table border-t-[1px] border-l-[1px] border-r-[4px] border-b-[4px] border-foreground rounded-[4px]">
+        <TableHeader className="[&_tr]:border-none bg-white border-b border-[1px] border-foreground">
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => {
                 return (
-                  <TableHead className="py-2 text-[13px] px-0 [&>*]:px-1 2xl:[&>*]:px-2" key={header.id}>
+                  <TableHead
+                    className="py-4 text-[14px] px-4 [&>*]:px-1 2xl:[&>*]:px-2 text-foreground font-bold"
+                    key={header.id}
+                  >
                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
                 );
@@ -221,12 +219,12 @@ export default function DataTable() {
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow
-                className="border-0 odd:bg-[#171A1F] even:bg-[#1C2024]"
+                className="border-0 odd:bg-[#F9FCFA] even:bg-white"
                 data-state={row.getIsSelected() && 'selected'}
                 key={row.id}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell className="p-2.5 px-0 [&>*]:px-1 2xl:[&>*]:px-2 text-[14px]" key={cell.id}>
+                  <TableCell className="p-4 [&>*]:px-1 2xl:[&>*]:px-2 text-[14px]" key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}
@@ -245,7 +243,7 @@ export default function DataTable() {
         </TableBody>
       </Table>
 
-      <div className="home-mobile:hidden flex justify-center mt-3">
+      <div className="flex justify-center mt-3">
         <Pagination table={table} />
       </div>
     </div>

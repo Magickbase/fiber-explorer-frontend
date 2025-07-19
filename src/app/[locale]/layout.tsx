@@ -9,7 +9,6 @@ import { Footer } from '~/components/Footer';
 import { Toaster } from '~/components/ui/toaster';
 import { TooltipProvider } from '~/components/ui/tooltip';
 import { routing } from '~/i18n/routing';
-import { cn } from '~/lib/utils';
 
 const Header = dynamic(() => import('~/components/Header'), { ssr: false });
 const Wrapper = dynamic(() => import('./Wrapper'), { ssr: false });
@@ -38,7 +37,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
   const messages = await getMessages();
 
   return (
-    <div className={cn('magickbase', 'min-h-screen grid grid-rows-[auto_1fr_auto]')}>
+    <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
       <NextIntlClientProvider messages={messages}>
         <TooltipProvider>
           <Wrapper>
